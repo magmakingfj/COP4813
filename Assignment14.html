@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Assignment 14 - Signal Sleuth: Level Challenge</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.site-header{background:#222;color:#fff;text-align:center;padding:20px}.site-header h1{margin:0}
+.navbar{display:flex;align-items:center;background:#333}.navbar>a,.dropdown-button{display:block;color:#fff;padding:14px 18px;text-decoration:none;border:0;background:none;font-size:16px;cursor:pointer;font-family:inherit}.navbar>a:hover,.dropdown-button:hover{background:#555}
+.dropdown{position:relative}.dropdown-content{display:none;position:absolute;top:100%;left:0;min-width:210px;background:#333;z-index:1000;box-shadow:0 4px 8px rgba(0,0,0,.2)}.dropdown-content a{display:block;color:#fff;padding:12px 16px;text-decoration:none}.dropdown-content a:hover{background:#555}.dropdown-content.show{display:block}
+.navbar a:focus-visible,.dropdown-button:focus-visible{outline:2px solid #fff;outline-offset:-3px}
+.game{max-width:920px;margin:28px auto;padding:20px}.panel{background:#f2f6fa;border:1px solid #d5dfeb;border-radius:14px;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:#fff;padding:12px;border-radius:9px;text-align:center}.stat strong{display:block;font-size:1.45rem;color:#174f7e}
+.scenario{background:#fff;border-left:5px solid #2874b8;padding:18px;margin:18px 0;border-radius:8px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.answer{background:#fff;border:1px solid #b9c8d8;border-radius:8px;padding:14px;text-align:left;font-size:1rem;cursor:pointer}.answer:hover:not(:disabled){background:#eaf4ff}.answer:disabled{cursor:default}.correct{background:#e1f4e8!important;border-color:#21865b}.wrong{background:#fde8e8!important;border-color:#bd3b3b}
+button.main{background:#174f7e;color:#fff;border:0;border-radius:8px;padding:12px 18px;cursor:pointer;font-size:1rem}button.main:disabled{opacity:.5;cursor:not-allowed}.feedback{padding:12px;background:#e5edf5;border-radius:8px;min-height:48px;margin:14px 0}.good{background:#e1f4e8;color:#145b3b}.bad{background:#fde8e8;color:#8b2424}.hidden{display:none}
+.bar{height:12px;background:#d9e1ea;border-radius:20px;overflow:hidden;margin-top:7px}.fill{height:100%;width:100%;background:#21865b;transition:width .3s}.level-list{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:15px 0}.level-chip{background:#e2e8ef;border-radius:8px;padding:10px;text-align:center;font-size:.9rem}.level-chip.current{background:#d9ecff;border:2px solid #2874b8}.level-chip.done{background:#e1f4e8;color:#145b3b}
+.result-table{width:100%;border-collapse:collapse;margin:15px 0;background:#fff}.result-table th,.result-table td{padding:10px;border:1px solid #d3dce6;text-align:left}
+@media(max-width:620px){.navbar{flex-direction:column;align-items:stretch}.navbar>a,.dropdown-button{width:100%;text-align:left;box-sizing:border-box}.dropdown-content{position:static;width:100%;box-shadow:none}.stats{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}.game{padding:10px}.panel{padding:13px}.level-list{grid-template-columns:1fr 1fr}.result-table{font-size:.88rem}}
+</style>
+</head>
+<body>
+<header class="site-header"><h1>This is for COP4813</h1></header>
+<nav class="navbar" aria-label="Main navigation">
+<a href="index.html">Home</a>
+<div class="dropdown"><button class="dropdown-button" type="button" aria-expanded="false" aria-controls="classes-menu">My Classes</button><div class="dropdown-content" id="classes-menu">
+<a href="https://class.daytonastate.edu/d2l/home/511809">COP 4813</a><a href="https://class.daytonastate.edu/d2l/home/511711">CEN 4801</a></div></div>
+<div class="dropdown"><button class="dropdown-button" type="button" aria-expanded="false" aria-controls="assignments-menu">My Assignments</button><div class="dropdown-content" id="assignments-menu">
+<a href="Assignment3.html">Assignment 3</a><a href="Assignment4.html">Assignment 4</a><a href="Assignment5.html">Assignment 5</a><a href="Assignment6.html">Assignment 6</a><a href="Assignment7.html">Assignment 7</a><a href="Assignment8.html">Assignment 8</a><a href="Assignment9.html">Assignment 9</a><a href="Assignment10.html">Assignment 10</a><a href="Assignment11.html">Assignment 11</a><a href="Assignment12.html">Assignment 12 - CMS Review</a><a href="Assignment13.html">Assignment 13 - Signal Sleuth</a><a href="Assignment14.html">Assignment 14 - Signal Sleuth Levels</a>
+</div></div></nav>
+
+<main class="game">
+<h2 style="text-align:center">Assignment 14 - Signal Sleuth: Level Challenge</h2>
+<p style="text-align:center"><strong>Restore the systems, one department at a time!</strong></p>
+<p>Take on five IT support themes. Each level has four questions and its own 60-second timer. Complete all four questions to earn the seconds remaining as your level points and unlock the next level.</p>
+<section class="panel">
+<div class="stats" aria-live="polite">
+<div class="stat">Total Score<strong id="score">0</strong></div>
+<div class="stat">Level Timer<strong id="time">60</strong></div>
+<div class="stat">Level<strong id="levelNumber">1 / 5</strong></div>
+<div class="stat">Question<strong id="questionNumber">0 / 4</strong></div>
+</div>
+<div class="level-list" id="levelList" aria-label="Level progress"></div>
+<div id="intro" class="scenario">
+<small>MISSION BRIEFING</small><h3>Welcome, Signal Sleuth!</h3>
+<p>Your job is to work through five IT support departments. Every level contains four questions based on one theme.</p>
+<ul><li>You have 60 seconds to complete each level.</li><li>Each correct answer moves you to the next question.</li><li>Incorrect answers show the explanation, then let you try again. The timer keeps running.</li><li>When you answer all four questions, the seconds left on the timer become your points for that level.</li><li>Complete a level to unlock the next one. Your total score is the sum of all level points.</li></ul>
+<button class="main" id="start">Start Level 1</button>
+</div>
+<div id="play" class="hidden">
+<div class="scenario"><small id="theme"></small><h3 id="question"></h3><p id="details"></p></div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" role="status" aria-live="polite">Choose the best troubleshooting action.</div>
+<button class="main" id="continue" disabled>Continue</button>
+<button class="main" id="restart">Restart Game</button>
+</div>
+<div id="levelComplete" class="scenario hidden" aria-live="polite">
+<small>LEVEL COMPLETE</small><h3 id="levelCompleteTitle">Great work!</h3>
+<p id="levelCompleteText"></p><p><strong>Points earned this level: <span id="levelPoints"></span></strong></p>
+<button class="main" id="nextLevel">Go to Next Level</button>
+</div>
+<div id="timeout" class="scenario hidden" aria-live="polite">
+<small>TIME EXPIRED</small><h3>Time ran out!</h3><p id="timeoutText">You did not complete all four questions before time expired. This level awards zero points.</p>
+<button class="main" id="retry">Retry This Level</button>
+<button class="main" id="restartFromTimeout">Restart Game</button>
+</div>
+<div id="final" class="hidden" style="text-align:center;padding:15px" aria-live="polite">
+<h2>All Levels Completed!</h2><p>You restored every department. Here is your final score.</p>
+<h2 style="color:#174f7e">Total Score: <span id="finalScore">0</span></h2>
+<table class="result-table"><thead><tr><th>Level</th><th>Theme</th><th>Points</th></tr></thead><tbody id="scoreRows"></tbody></table>
+<button class="main" id="playAgain">Play Again</button>
+</div>
+</section>
+<section><h3>Game Rules and Scoring</h3>
+<ul><li>There are five levels with four questions in each level.</li><li>Each level has a separate 60-second countdown.</li><li>Choose the best answer to advance. If incorrect, read the explanation and try again while time continues.</li><li>Complete all four questions before time expires to earn the number of seconds remaining.</li><li>If time expires before all four answers are correct, the level earns zero points and can be retried.</li><li>The final score adds the points earned across all five levels.</li></ul>
+<p><strong>Educational goal:</strong> Practice common IT troubleshooting skills across desktop support, networking, Microsoft 365, security, and systems administration.</p></section>
+</main>
+<footer style="text-align:center;padding:20px">Created by Jean Fouquet</footer>
+
+<script>
+"use strict";
+const levels = [
+{theme:"Level 1 - Basic Desktop Support", questions:[
+{q:"A user's application is frozen, but Windows is still responding. What should you try first?",d:"The problem appears limited to one application.",a:["Open Task Manager and check the application process","Reinstall Windows immediately","Replace the computer's RAM","Disable the network adapter"],k:0,e:"Task Manager can help you identify an unresponsive application and safely end its process if needed."},
+{q:"A user says their computer is running slowly. What is a useful first check?",d:"The computer starts normally but takes a long time to respond.",a:["Replace the monitor","Check Task Manager for high CPU, memory, or disk usage","Delete the user's profile immediately","Disable Windows Update permanently"],k:1,e:"Task Manager helps identify which processes or resources may be causing the slowdown."},
+{q:"A keyboard and mouse connected to a desktop stop responding. What should you check first?",d:"Both devices are wired USB peripherals.",a:["Check their USB connections and try another port","Reinstall the operating system","Change the user's password","Replace the network switch"],k:0,e:"Start with basic physical checks, including cable connections and another USB port."},
+{q:"A user cannot print, but coworkers can print to the same printer. What should you check?",d:"The printer itself appears to be working for other people.",a:["Replace the printer","Check the user's selected printer and local print queue","Restart the whole office network","Change the user's monitor settings"],k:1,e:"Because other users can print, investigate the affected workstation's printer selection and queue."}
+]},
+{theme:"Level 2 - Network Support",questions:[
+{q:"A computer has an IP address beginning with 169.254. What is the likely cause?",d:"The computer did not receive a normal address from the network.",a:["It could not obtain an address from DHCP","The monitor driver failed","The browser cache is full","The keyboard is disconnected"],k:0,e:"A 169.254.x.x APIPA address can appear when a DHCP lease cannot be obtained."},
+{q:"A website opens by IP address but not by its name. What should you investigate?",d:"The computer has some network connectivity.",a:["DNS name resolution","Screen resolution","Printer toner","Keyboard layout"],k:0,e:"If an IP address works but the hostname does not, DNS resolution is a likely area to investigate."},
+{q:"One laptop has no internet over Wi-Fi, but other devices on the same Wi-Fi work. What should you check?",d:"The issue appears isolated to one laptop.",a:["The laptop's IP configuration, gateway, and wireless adapter","Replace the wireless access point immediately","Change every user's password","Reinstall the office printer"],k:0,e:"Check the affected laptop's network settings and adapter before changing shared network equipment."},
+{q:"Which Windows command displays the computer's IP address and default gateway?",d:"You are checking basic network configuration.",a:["ipconfig","tasklist","mkdir","gpupdate"],k:0,e:"ipconfig displays network adapter configuration, including IP address and default gateway."}
+]},
+{theme:"Level 3 - Microsoft 365 Support",questions:[
+{q:"A user can access Outlook on the web, but the Outlook desktop app will not connect. What should you check first?",d:"The mailbox appears to work through the browser.",a:["The desktop Outlook profile and connection status","Delete the mailbox","Disable MFA for the tenant","Replace the network router"],k:0,e:"Since Outlook on the web works, focus first on the desktop app, its profile, and its connection."},
+{q:"A user cannot find a file that was shared through OneDrive. What should you verify?",d:"The file may have been shared with a specific account.",a:["Which account received access and the file's sharing permissions","The computer's screen brightness","The printer's IP address","The user's keyboard language"],k:0,e:"Confirm the correct recipient account and whether the file's sharing permissions grant access."},
+{q:"A Teams user cannot join a meeting and receives a sign-in prompt. What is a sensible first step?",d:"The user may have an expired sign-in session.",a:["Verify the account and sign-in session, then sign in again","Delete the Teams meeting","Replace the webcam","Disable the organization's security policies"],k:0,e:"Check the user's account and authentication session before changing tenant-wide settings."},
+{q:"A user reports that their Microsoft 365 password was changed, but an app keeps requesting the old password. What should you try?",d:"The app may still have cached credentials or an old session.",a:["Sign out and authenticate again with the updated credentials","Create a new Microsoft 365 tenant","Replace the user's computer","Disable the user's account"],k:0,e:"Refreshing the sign-in session can clear stale authentication in the affected application."}
+]},
+{theme:"Level 4 - Security Support",questions:[
+{q:"An unexpected email asks a user to open an attachment and enter their Microsoft 365 password. What should they do?",d:"The sender and request look unusual.",a:["Report it as suspicious and do not open the attachment","Reply with their password","Forward it to everyone","Open the attachment to check it"],k:0,e:"Do not open unexpected attachments or provide credentials. Report the message using the organization's process."},
+{q:"A user receives an MFA approval request they did not initiate. What is the safest response?",d:"The user is not currently signing in.",a:["Deny the request and report it to IT/security","Approve it to stop the notifications","Share the MFA code with a coworker","Turn off MFA permanently"],k:0,e:"Unexpected MFA prompts may indicate an attempted account compromise. Deny and report them."},
+{q:"A security alert reports a sign-in from an unfamiliar location. What should an administrator do?",d:"The sign-in may or may not be legitimate.",a:["Investigate the sign-in details and follow the organization's response process","Ignore every unfamiliar sign-in","Delete all company accounts","Disable all logging"],k:0,e:"Review sign-in details and follow the established incident response process before deciding on action."},
+{q:"A user thinks they clicked a phishing link and entered their password. What should happen next?",d:"The credentials may be exposed.",a:["Report it immediately and follow the organization's account-protection process","Wait a few days","Delete the email and tell no one","Send the password to IT by email"],k:0,e:"Prompt reporting allows the security team to assess the event and protect the account, such as resetting credentials or revoking sessions when appropriate."}
+]},
+{theme:"Level 5 - Systems Administration",questions:[
+{q:"A new employee needs access to a shared department folder. What is the preferred first step?",d:"The employee needs access for their job duties.",a:["Confirm the required access with the appropriate owner and assign approved permissions","Give the employee domain administrator rights","Share the folder with everyone","Disable folder security"],k:0,e:"Follow least privilege: confirm business need and grant only the approved access required."},
+{q:"A Group Policy setting does not appear to apply to a Windows computer. What command can request a policy refresh?",d:"You are troubleshooting a domain-joined Windows device.",a:["gpupdate /force","ipconfig /release","format","taskkill"],k:0,e:"gpupdate /force requests that applicable Group Policy settings be refreshed."},
+{q:"A user account is locked after several failed sign-in attempts. What should an administrator do?",d:"The user needs access restored.",a:["Verify the user's identity and investigate the lockout before unlocking the account","Disable account lockout for the whole domain","Create a shared account","Give the user Domain Admin rights"],k:0,e:"Verify the user and investigate possible causes, such as stale saved credentials, before unlocking."},
+{q:"A department cannot access a shared application hosted on a server. What should you check first?",d:"Several users report the same issue.",a:["Check the server and related service status, plus recent changes","Reinstall Windows on every user's computer","Replace every keyboard","Delete the department's accounts"],k:0,e:"A shared application outage may be caused by the host or its service. Check service health and recent changes."}
+]}
+];
+
+let levelIndex=0, questionIndex=0, totalScore=0, seconds=60, interval=null, selected=false, levelScores=[];
+const el=id=>document.getElementById(id);
+function updateStats(){
+ el("score").textContent=totalScore;el("time").textContent=seconds;
+ el("levelNumber").textContent=(levelIndex+1)+" / "+levels.length;
+ el("questionNumber").textContent=Math.min(questionIndex+1,4)+" / 4";
+}
+function drawLevels(){
+ el("levelList").innerHTML="";
+ levels.forEach((level,i)=>{
+  const chip=document.createElement("div");chip.className="level-chip"+(i===levelIndex?" current":"")+(i<levelIndex?" done":"");
+  chip.textContent=(i<levelIndex?"✓ ":"")+"Level "+(i+1);el("levelList").appendChild(chip);
+ });
+}
+function startGame(){
+ clearInterval(interval);levelIndex=0;questionIndex=0;totalScore=0;levelScores=[];startLevel();
+}
+function startLevel(){
+ clearInterval(interval);seconds=60;questionIndex=0;selected=false;
+ el("intro").classList.add("hidden");el("levelComplete").classList.add("hidden");el("timeout").classList.add("hidden");el("final").classList.add("hidden");el("play").classList.remove("hidden");
+ drawLevels();updateStats();showQuestion();
+ interval=setInterval(()=>{seconds--;updateStats();if(seconds<=0)timeExpired()},1000);
+}
+function showQuestion(){
+ selected=false;const q=levels[levelIndex].questions[questionIndex];
+ el("theme").textContent=levels[levelIndex].theme;
+ el("question").textContent=q.q;el("details").textContent=q.d;
+ el("feedback").textContent="Choose the best answer. The timer keeps running while you work.";
+ el("feedback").className="feedback";el("continue").disabled=true;el("continue").textContent=questionIndex===3?"Complete Level":"Continue";
+ el("answers").innerHTML="";
+ q.a.forEach((answer,i)=>{
+  const b=document.createElement("button");b.type="button";b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+answer;
+  b.addEventListener("click",()=>checkAnswer(i,b));el("answers").appendChild(b);
+ });
+ updateStats();
+}
+function checkAnswer(choice,button){
+ if(selected)return;
+ const q=levels[levelIndex].questions[questionIndex];
+ if(choice===q.k){
+  selected=true;
+  [...el("answers").children].forEach((b,i)=>{b.disabled=true;if(i===q.k)b.classList.add("correct")});
+  el("feedback").textContent="Correct! "+q.e;el("feedback").className="feedback good";
+  el("continue").disabled=false;
+ }else{
+  button.classList.add("wrong");button.disabled=true;
+  el("feedback").textContent="That is not the best answer. "+q.e+" Try another option.";
+  el("feedback").className="feedback bad";
+ }
+}
+function continueQuestion(){
+ if(!selected)return;
+ if(questionIndex<3){questionIndex++;showQuestion();return;}
+ completeLevel();
+}
+function completeLevel(){
+ clearInterval(interval);
+ const earned=seconds;levelScores.push(earned);totalScore+=earned;updateStats();
+ el("play").classList.add("hidden");el("levelComplete").classList.remove("hidden");
+ el("levelCompleteTitle").textContent=levels[levelIndex].theme+" completed!";
+ el("levelCompleteText").textContent="You answered all four questions with "+seconds+" seconds remaining.";
+ el("levelPoints").textContent=earned+" points";
+ if(levelIndex===levels.length-1){el("nextLevel").textContent="View Final Results";}
+ else{el("nextLevel").textContent="Go to Level "+(levelIndex+2);}
+ drawLevels();
+}
+function advanceLevel(){
+ if(levelIndex===levels.length-1){showFinal();return;}
+ levelIndex++;startLevel();
+}
+function timeExpired(){
+ clearInterval(interval);el("play").classList.add("hidden");el("timeout").classList.remove("hidden");
+ el("timeoutText").textContent="You completed "+questionIndex+" of 4 questions in this level. This attempt earns zero points. Retry the level to earn its remaining-seconds score.";
+}
+function retryLevel(){startLevel();}
+function showFinal(){
+ el("levelComplete").classList.add("hidden");el("final").classList.remove("hidden");
+ el("finalScore").textContent=totalScore;el("scoreRows").innerHTML="";
+ levels.forEach((level,i)=>{const row=document.createElement("tr");[ "Level "+(i+1),level.theme.replace(/^Level \\d+ - /,""),levelScores[i]+" points"].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.appendChild(td)});el("scoreRows").appendChild(row)});
+ drawLevels();
+}
+el("start").addEventListener("click",startGame);el("continue").addEventListener("click",continueQuestion);
+el("nextLevel").addEventListener("click",advanceLevel);el("retry").addEventListener("click",retryLevel);
+el("restart").addEventListener("click",startGame);el("restartFromTimeout").addEventListener("click",startGame);el("playAgain").addEventListener("click",startGame);
+document.querySelectorAll(".dropdown-button").forEach(button=>button.addEventListener("click",()=>{
+ const menu=document.getElementById(button.getAttribute("aria-controls"));const open=button.getAttribute("aria-expanded")==="true";
+ document.querySelectorAll(".dropdown-button").forEach(other=>{other.setAttribute("aria-expanded","false");document.getElementById(other.getAttribute("aria-controls")).classList.remove("show")});
+ if(!open){button.setAttribute("aria-expanded","true");menu.classList.add("show")}
+}));
+document.addEventListener("click",event=>{if(!event.target.closest(".navbar"))document.querySelectorAll(".dropdown-button").forEach(button=>{button.setAttribute("aria-expanded","false");document.getElementById(button.getAttribute("aria-controls")).classList.remove("show")})});
+document.addEventListener("keydown",event=>{if(event.key==="Escape")document.querySelectorAll(".dropdown-button").forEach(button=>{button.setAttribute("aria-expanded","false");document.getElementById(button.getAttribute("aria-controls")).classList.remove("show")})});
+drawLevels();updateStats();
+</script>
+</body>
+</html>
